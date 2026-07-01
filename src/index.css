@@ -1,0 +1,234 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ADF Brand Colors */
+    --adf-black: #0F0F14;
+    --adf-gold: #D4A843;
+    --adf-green: #2D8A4E;
+    --adf-gray: #8A8A8A;
+    --adf-white: #FFFFFF;
+    --adf-cream: #F5F3EF;
+    --adf-gold-light: #E8C466;
+    --adf-green-light: #3DAF6A;
+    
+    /* shadcn variables */
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#0F0F14] text-white antialiased;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  
+  p {
+    line-height: 1.7;
+  }
+}
+
+@layer components {
+  /* ADF Button Styles */
+  .adf-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 bg-adf-gold text-adf-black font-semibold rounded-lg transition-all duration-300;
+  }
+  
+  .adf-btn-primary:hover {
+    @apply bg-adf-gold-light shadow-lg shadow-adf-gold/30;
+    transform: translateY(-2px);
+  }
+  
+  .adf-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-adf-gold text-adf-gold font-semibold rounded-lg transition-all duration-300;
+  }
+  
+  .adf-btn-secondary:hover {
+    @apply bg-adf-gold text-adf-black;
+  }
+  
+  .adf-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 border border-white/20 text-white font-medium rounded-lg transition-all duration-300;
+  }
+  
+  .adf-btn-outline:hover {
+    @apply bg-white/10 border-white/40;
+  }
+  
+  /* ADF Card Styles */
+  .adf-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl overflow-hidden transition-all duration-500;
+  }
+  
+  .adf-card:hover {
+    @apply border-adf-gold/50 shadow-lg shadow-adf-gold/10;
+    transform: translateY(-4px);
+  }
+  
+  /* ADF Section Styles */
+  .adf-section {
+    @apply w-full py-20 md:py-32;
+  }
+  
+  /* ADF Gold Gradient Text */
+  .adf-gold-text {
+    @apply bg-gradient-to-r from-adf-gold via-adf-gold-light to-adf-gold bg-clip-text text-transparent;
+  }
+  
+  /* ADF Green Gradient */
+  .adf-green-gradient {
+    @apply bg-gradient-to-br from-adf-green to-adf-green-light;
+  }
+  
+  /* Tool Card 3D Effect */
+  .tool-card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  
+  .tool-card-3d:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) translateZ(20px);
+  }
+  
+  /* Glow Effect */
+  .adf-glow {
+    box-shadow: 0 0 40px rgba(212, 168, 67, 0.3);
+  }
+  
+  /* Animated Border */
+  .adf-animated-border {
+    position: relative;
+  }
+  
+  .adf-animated-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(45deg, #D4A843, #2D8A4E, #D4A843);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  
+  .adf-animated-border:hover::before {
+    opacity: 1;
+  }
+  
+  /* Trust Badge */
+  .trust-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-white/70;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0F0F14;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #D4A843;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E8C466;
+  }
+  
+  /* Selection */
+  ::selection {
+    background-color: #D4A843;
+    color: #0F0F14;
+  }
+  
+  /* Animation utilities */
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  /* Glass effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  /* Text gradient animation */
+  .text-gradient-animate {
+    background: linear-gradient(90deg, #D4A843, #E8C466, #D4A843);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+  }
+  
+  @keyframes shine {
+    to {
+      background-position: 200% center;
+    }
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
